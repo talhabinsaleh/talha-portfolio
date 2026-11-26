@@ -47,7 +47,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "4+", label: "Live web apps" },
+  { value: "7+", label: "Live web apps" },
   { value: "3+", label: "Years building for the web" },
   { value: "10+", label: "WordPress sites shipped" },
 ];
@@ -180,6 +180,72 @@ export const projects: Project[] = [
     live: "https://velora-talha.vercel.app",
     code: "https://github.com/talhabinsaleh/velora-client",
     server: "https://github.com/talhabinsaleh/velora-server",
+    date: "Nov 2026",
+  },
+  {
+    slug: "studiospace",
+    title: "StudioSpace",
+    tagline: "Creative studio booking marketplace",
+    summary:
+      "A peer-to-peer marketplace where creators book photo studios, podcast rooms and music suites by the hour, and owners earn from empty hours.",
+    description:
+      "StudioSpace is a peer-to-peer marketplace with a Next.js client and an Express API. Creators find photo studios, sound stages, podcast rooms, music suites and art workshops, check live hourly availability and book with the full price and deposit shown up front. Studio hosts list their spaces, upload photos and confirm, decline or complete booking requests from their own dashboard.",
+    features: [
+      "Search studios by name, area or amenity and filter by category",
+      "Live hourly availability that marks confirmed hours and shows the full price with deposit",
+      "Server-side double-booking prevention that rejects any time overlapping a confirmed booking",
+      "Host dashboard to add, edit and delete listings with imgbb image upload, and to confirm, decline or complete requests",
+      "BetterAuth with email and Google login, plus a JWT in an HTTP-only cookie that protects every change on the server",
+      "Downloadable PDF invoices, saved favourite studios, and light and dark themes",
+    ],
+    stack: ["Next.js 16", "TypeScript", "Express 5", "MongoDB", "BetterAuth", "JWT", "Tailwind CSS 4", "DaisyUI 5", "jsPDF"],
+    challenges: [
+      "Two bookings must never share an hour, so the server checks every new request against confirmed bookings for overlapping times instead of trusting the browser.",
+      "Browsers block third-party cookies, so every /api request goes through a Next.js rewrite to Express and the JWT cookie stays first-party.",
+      "Sharing a login between Next.js and Express: after BetterAuth confirms a session, the site signs a JWT that Express verifies with the same secret.",
+    ],
+    future: [
+      "Online deposit payments with Stripe",
+      "Reviews and ratings for studios and hosts",
+      "A calendar sync for hosts (Google Calendar)",
+    ],
+    image: "/projects/studiospace-talha.png",
+    live: "https://studiospace-talha.vercel.app",
+    code: "https://github.com/talhabinsaleh/studiospace-client",
+    server: "https://github.com/talhabinsaleh/studiospace-server",
+    date: "Nov 2026",
+  },
+  {
+    slug: "shopdesk",
+    title: "ShopDesk",
+    tagline: "E-commerce & shop management system",
+    summary:
+      "An online store where the admin manages the catalog and customers browse, order, pay with bKash, Nagad or cash, and request exchanges.",
+    description:
+      "ShopDesk is an online shop management system with a Next.js client and an Express API in one repository. The admin keeps a catalog of home appliances, wardrobes, office equipment, automobiles and phones, with details, prices and photos. Customers pick a category, choose an item and order in a few clicks, then pay with bKash, Nagad or cash on delivery and can ask for an exchange within 7 days.",
+    features: [
+      "Category browsing, live navbar search with suggestions, sorting and product pages with several photos",
+      "Cart, checkout and order tracking",
+      "bKash and Nagad payments (the admin confirms the transaction ID) or cash on delivery",
+      "Exchange requests within 7 days of delivery that the admin approves or rejects",
+      "Admin dashboard for products, categories, orders, payments, exchanges, customers and a sales overview",
+      "Email and Google login with role-based protected routes on both the website and the API, plus light and dark themes",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Express 5", "MongoDB", "BetterAuth", "Tailwind CSS", "DaisyUI"],
+    challenges: [
+      "Mixing server-rendered pages (home, products) for speed and SEO with client-rendered pages (cart, checkout, orders) where data changes often.",
+      "Keeping login cookies first-party by sending every /api request through the website to the Express server.",
+      "Google sign-in for a user who first registered with a password needed safe account linking, so only verified emails can be linked.",
+    ],
+    future: [
+      "Automatic bKash and Nagad payment verification through their APIs",
+      "Product reviews and ratings",
+      "Stock alerts and low-stock warnings for the admin",
+    ],
+    image: "/projects/shopdesk-talha.png",
+    live: "https://shopdesk-talha.vercel.app",
+    code: "https://github.com/talhabinsaleh/shopdesk/tree/main/client",
+    server: "https://github.com/talhabinsaleh/shopdesk/tree/main/server",
     date: "Nov 2026",
   },
   {
