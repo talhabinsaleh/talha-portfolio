@@ -1,127 +1,114 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Talha Bin Saleh — Resume</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  @page { size: A4; margin: 0; }
+  @page { size: A4; margin: 9mm 12mm 8mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #fff; } body { font-family: Inter, sans-serif; color: #1c1c1c; font-size: 9.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { width: 210mm; height: 297mm; overflow: hidden; display: grid; grid-template-columns: 68mm 1fr; }
-  aside { background: #141414; color: #e9e9e6; padding: 11mm 8mm 8mm; }
-  main { background: #fff; padding: 13mm 11mm 10mm 10mm; }
-  .photo { width: 30mm; height: 36mm; border-radius: 5mm; background: #ff6a2b url(../public/talha.jpg) center top/cover; margin-bottom: 5mm; }
-  h1 { font-family: Poppins, sans-serif; font-weight: 800; font-size: 21pt; line-height: 1.05; letter-spacing: -0.3pt; }
-  .role { font-family: Poppins; font-weight: 600; color: #ff6a2b; font-size: 10.5pt; margin-top: 2mm; }
-  aside h2 { font-family: Poppins; font-size: 8.5pt; letter-spacing: 1.4pt; text-transform: uppercase; color: #ff6a2b; margin: 4.6mm 0 2mm; }
-  aside li { list-style: none; margin-bottom: 1.1mm; font-size: 8.6pt; word-break: break-word; }
-  aside li b { display: block; font-size: 7.4pt; color: #9a9a96; font-weight: 500; letter-spacing: .6pt; text-transform: uppercase; }
-  aside a { color: #e9e9e6; text-decoration: none; }
-  .tags span { display: inline-block; border: 1px solid #3a3a3a; border-radius: 10pt; padding: .4mm 2.2mm; margin: 0 .8mm 1.1mm 0; font-size: 7.9pt; }
-  .tags.learn span { border-style: dashed; color: #c6f432; border-color: #4a5a1a; }
-  main h2 { font-family: Poppins; font-weight: 700; font-size: 11pt; text-transform: uppercase; letter-spacing: .8pt; border-bottom: 2px solid #ff6a2b; padding-bottom: 1mm; margin: 6mm 0 3mm; }
-  main h2:first-child { margin-top: 0; }
-  .item { margin-bottom: 3.4mm; }
-  .row { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
-  .row h3 { font-size: 10.2pt; font-weight: 700; }
-  .row span { font-size: 8.4pt; color: #777; white-space: nowrap; }
-  .sub { color: #ff6a2b; font-weight: 600; font-size: 9pt; }
-  ul.b { padding-left: 4mm; margin-top: 1mm; }
-  ul.b li { margin-bottom: .6mm; }
-  .links { font-size: 8.3pt; color: #666; margin-top: .6mm; }
-  .links a { color: #444; }
-  .stack { font-size: 8.3pt; color: #555; font-style: italic; }
-  p.sum { color: #333; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.4pt; line-height: 1.28; color: #111; }
+  a { color: #1a4fa0; text-decoration: none; }
+  header { text-align: center; margin-bottom: 6pt; }
+  h1 { font-size: 21pt; letter-spacing: 1.5pt; font-weight: 700; }
+  .title { font-size: 10.5pt; font-weight: 600; color: #1a4fa0; margin-top: 1pt; }
+  .contact { margin-top: 3pt; font-size: 9.2pt; }
+  .contact .sep { color: #888; margin: 0 5pt; }
+  h2 { font-size: 10.2pt; letter-spacing: .8pt; text-transform: uppercase; border-bottom: 1.1pt solid #111; padding-bottom: 1.5pt; margin: 6pt 0 3pt; }
+  p { text-align: justify; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .row .r { white-space: nowrap; font-size: 9.2pt; }
+  .b { font-weight: 700; }
+  .muted { color: #444; }
+  ul { margin: 1.5pt 0 0 13pt; }
+  li { margin-bottom: 1pt; padding-left: 1pt; }
+  .skills div { margin-bottom: 1pt; }
+  .proj { margin-bottom: 4pt; }
+  .proj:last-child { margin-bottom: 0; }
+  .stack { font-size: 9pt; color: #333; margin-top: .5pt; }
+  .stack b { color: #111; }
+  @media screen { body { width: 210mm; padding: 9mm 12mm 8mm; } }
 </style>
 </head>
 <body>
-<div class="page">
-  <aside>
-    <div class="photo"></div>
-    <h1>Talha<br>Bin Saleh</h1>
-    <div class="role">Full-Stack Developer</div>
 
-    <h2>Contact</h2>
-    <ul>
-      <li><b>Phone / WhatsApp</b>+880 1700-547094</li>
-      <li><b>Email</b><a href="mailto:talhabinsalehasif32@gmail.com">talhabinsalehasif32@gmail.com</a></li>
-      <li><b>Portfolio</b><a href="https://talha-bin-saleh-dev.vercel.app">talha-bin-saleh-dev.vercel.app</a></li>
-      <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/talha-bin-saleh/">linkedin.com/in/talha-bin-saleh</a></li>
-      <li><b>GitHub</b><a href="https://github.com/talhabinsaleh">github.com/talhabinsaleh</a></li>
-      <li><b>Location</b>Dhaka, Bangladesh</li>
-    </ul>
+<header>
+  <h1>TALHA BIN SALEH</h1>
+  <div class="title">Full-Stack Developer (MERN · Next.js · TypeScript)</div>
+  <div class="contact">
+    Dhaka, Bangladesh<span class="sep">|</span>+880 1700-547094<span class="sep">|</span><a href="mailto:talhabinsalehasif32@gmail.com">talhabinsalehasif32@gmail.com</a>
+  </div>
+  <div class="contact">
+    <a href="https://talha-bin-saleh-dev.vercel.app/">Portfolio</a><span class="sep">|</span><a href="https://github.com/talhabinsaleh">GitHub</a><span class="sep">|</span><a href="https://www.linkedin.com/in/talha-bin-saleh/">LinkedIn</a>
+  </div>
+</header>
 
-    <h2>Frontend</h2>
-    <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>DaisyUI</span></div>
-    <h2>Backend &amp; Auth</h2>
-    <div class="tags"><span>Next.js server</span><span>BetterAuth</span><span>OAuth</span><span>MongoDB</span><span>Protected routes</span></div>
-    <h2>Tools</h2>
-    <div class="tags"><span>Git &amp; GitHub</span><span>Vercel</span><span>Vite</span><span>VS Code</span><span>Figma</span><span>WordPress</span><span>Python</span><span>C</span></div>
-    <h2>Currently learning</h2>
-    <div class="tags learn"><span>Node.js</span><span>Express</span><span>REST APIs</span><span>JWT</span></div>
+<h2>Professional Summary</h2>
+<p>Full-stack developer who designs, builds and deploys production-ready web applications end to end with Next.js, React, TypeScript, Node.js/Express and MongoDB. Shipped 4 live full-stack products featuring secure authentication, role-based dashboards, Stripe and mobile-wallet payments, and conflict-free booking logic. Brings 3+ years of professional web experience from WordPress, SEO and internal tooling work, with a focus on clean code, performance and UX.</p>
 
-    <h2>Interests</h2>
-    <ul><li>Sports · Travel · Gaming</li></ul>
-  </aside>
-
-  <main>
-    <h2>Profile</h2>
-    <p class="sum">Full-stack developer and CSE student who builds fast, responsive web apps with React, Next.js and TypeScript, including email/Google/GitHub sign-in and MongoDB-backed data. 3+ years of hands-on web work as an SEO specialist and WordPress developer, so every project is built with speed, accessibility and search visibility in mind.</p>
-
-    <h2>Projects</h2>
-    <div class="item">
-      <div class="row"><h3>Bazar Dor — Bangla market price tracker</h3><span>Oct 2026</span></div>
-      <div class="stack">Next.js 16 · TypeScript · Tailwind CSS · DaisyUI · BetterAuth · MongoDB Atlas</div>
-      <ul class="b">
-        <li>Daily grocery prices with day-over-day changes across Bangladesh's 6 divisions.</li>
-        <li>Email, Google and GitHub login with BetterAuth; protected product pages and profile editing.</li>
-        <li>Sorting that handles Bengali numerals; Vercel functions pinned near the database for speed.</li>
-      </ul>
-      <div class="links"><a href="https://bazar-dor-talha.vercel.app">bazar-dor-talha.vercel.app</a> · <a href="https://github.com/talhabinsaleh/bazar-dor">github.com/talhabinsaleh/bazar-dor</a></div>
-    </div>
-    <div class="item">
-      <div class="row"><h3>FitLog — Gym workout library</h3><span>Sep 2026</span></div>
-      <div class="stack">Next.js 16 · TypeScript · Tailwind CSS v4 · React Context</div>
-      <ul class="b">
-        <li>Workout plan and favourites kept in Context + localStorage, pixel-matched to a Figma design.</li>
-      </ul>
-      <div class="links"><a href="https://fitlog-nu-nine.vercel.app">fitlog-nu-nine.vercel.app</a> · <a href="https://github.com/talhabinsaleh/fitlog">github.com/talhabinsaleh/fitlog</a></div>
-    </div>
-    <div class="item">
-      <div class="row"><h3>DevStack — Tech stack builder</h3><span>Sep 2026</span></div>
-      <div class="stack">React · TypeScript · Vite · Tailwind CSS v4</div>
-      <ul class="b">
-        <li>JSON-driven technology cards with a "Your Stack" sidebar, duplicate protection and toasts.</li>
-      </ul>
-      <div class="links"><a href="https://devstack-theta.vercel.app">devstack-theta.vercel.app</a> · <a href="https://github.com/talhabinsaleh/devstack">github.com/talhabinsaleh/devstack</a></div>
-    </div>
-
-    <h2>Experience</h2>
-    <div class="item">
-      <div class="row"><h3>SEO Specialist &amp; Web Developer</h3><span>2023 — Present</span></div>
-      <div class="sub">Yaaply Limited, Dhaka</div>
-      <ul class="b">
-        <li>Built 10+ WordPress and WooCommerce sites and grew them with technical SEO, audits and link building.</li>
-        <li>Upgraded an internal AI blog-publishing tool (Python, Flask, WordPress REST API): batch publishing of up to 8 articles, image uploads, internal linking, quality checks and team access over the office network.</li>
-      </ul>
-    </div>
-
-    <h2>Education</h2>
-    <div class="item">
-      <div class="row"><h3>B.Sc. in Computer Science &amp; Engineering</h3><span>2023 — 2026</span></div>
-      <div class="sub">Daffodil Institute of IT, Dhaka</div>
-    </div>
-    <div class="item">
-      <div class="row"><h3>Alim (HSC equivalent) — GPA 5.00 / 5.00</h3><span></span></div>
-      <div class="sub">Pabna Islamia Madrasah, Pabna</div>
-    </div>
-    <div class="item">
-      <div class="row"><h3>Complete Web Development Course</h3><span>2026</span></div>
-      <div class="sub">Programming Hero</div>
-    </div>
-  </main>
+<h2>Technical Skills</h2>
+<div class="skills">
+  <div><span class="b">Languages:</span> JavaScript (ES6+), TypeScript, Python, C, HTML5, CSS3</div>
+  <div><span class="b">Frontend:</span> React 19, Next.js 16 (App Router, Server Components), Tailwind CSS, DaisyUI, Responsive UI</div>
+  <div><span class="b">Backend &amp; Data:</span> Node.js, Express.js, RESTful APIs, MongoDB, Mongoose, MongoDB Atlas, Flask</div>
+  <div><span class="b">Auth &amp; Payments:</span> Better Auth, Google OAuth, JWT (HTTP-only cookies), RBAC, Stripe Checkout &amp; Webhooks</div>
+  <div><span class="b">Tools &amp; Platforms:</span> Git, GitHub, Vercel (CI/CD), Vite, Stripe CLI, Figma, WordPress, Gemini API</div>
 </div>
+
+<h2>Professional Experience</h2>
+<div class="row"><div><span class="b">SEO Specialist &amp; Web Developer</span> — Yaaply Limited, Dhaka</div><div class="r b">2023 – Present</div></div>
+<ul>
+  <li>Built and maintain <span class="b">10+ WordPress and WooCommerce</span> business websites with fast, SEO-optimized pages.</li>
+  <li>Upgraded the company's internal AI blog-publishing tool (<span class="b">Python, Flask, WordPress REST API</span>), adding batch publishing, automatic image uploads and internal linking, cutting manual publishing work for the content team.</li>
+  <li>Delivered technical SEO audits, keyword research and link-building campaigns, and built Google Search Console performance reports for clients.</li>
+</ul>
+
+<h2>Projects</h2>
+
+<div class="proj">
+  <div class="row"><div><span class="b">Velora — Salon Appointment Booking Platform</span></div><div class="r"><a href="https://velora-talha.vercel.app">Live Site</a> | <a href="https://github.com/talhabinsaleh/velora-client">Client</a> | <a href="https://github.com/talhabinsaleh/velora-server">Server</a></div></div>
+  <div class="stack"><b>Stack:</b> Next.js 16, React 19, TypeScript, Express.js, MongoDB, Mongoose, Better Auth, JWT, Stripe, Tailwind CSS</div>
+  <ul>
+    <li>Built a full-stack booking platform where customers book salon services by date and live time slot, and pay online once the salon confirms.</li>
+    <li>Integrated <span class="b">Stripe Checkout with signature-verified webhooks</span> as the single source of truth for payments, with printable receipts and payment history.</li>
+    <li>Secured the API with Better Auth + a signed <span class="b">JWT in an HTTP-only cookie</span> verified by Express middleware, server-side role checks and instant blocking of users.</li>
+    <li>Developed an admin dashboard with revenue and booking analytics (7/30/90/365 days), service CRUD with image upload, appointment approval and customer management.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <div class="row"><div><span class="b">ShopDesk — E-commerce &amp; Shop Management System</span></div><div class="r"><a href="https://shopdesk-talha.vercel.app">Live Site</a> | <a href="https://github.com/talhabinsaleh/shopdesk/tree/main/client">Client</a> | <a href="https://github.com/talhabinsaleh/shopdesk/tree/main/server">Server</a></div></div>
+  <div class="stack"><b>Stack:</b> Next.js, React, TypeScript, Express.js, MongoDB, Better Auth, Tailwind CSS, DaisyUI</div>
+  <ul>
+    <li>Built a complete online store with category browsing, live search, sorting and a cart-to-checkout order flow.</li>
+    <li>Implemented bKash, Nagad and cash-on-delivery payments, order tracking and a 7-day exchange request workflow.</li>
+    <li>Created an admin dashboard managing products, categories, orders, payments, exchanges, customers and sales reports.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <div class="row"><div><span class="b">StudioSpace — Creative Studio Booking Marketplace</span></div><div class="r"><a href="https://studiospace-talha.vercel.app">Live Site</a> | <a href="https://github.com/talhabinsaleh/studiospace-client">Client</a> | <a href="https://github.com/talhabinsaleh/studiospace-server">Server</a></div></div>
+  <div class="stack"><b>Stack:</b> Next.js, TypeScript, Express.js, MongoDB, Better Auth, JWT, Tailwind CSS, DaisyUI</div>
+  <ul>
+    <li>Built a marketplace for hourly booking of photo studios, podcast rooms and music suites with live availability.</li>
+    <li>Engineered server-side <span class="b">double-booking prevention</span> that rejects any time slot overlapping a confirmed booking.</li>
+    <li>Delivered a host dashboard for listing management and booking approvals, plus downloadable PDF invoices.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <div class="row"><div><span class="b">Bazar Dor — Bangla Market Price Tracker</span></div><div class="r"><a href="https://bazar-dor-talha.vercel.app">Live Site</a> | <a href="https://github.com/talhabinsaleh/bazar-dor">GitHub</a></div></div>
+  <div class="stack"><b>Stack:</b> Next.js, TypeScript, MongoDB Atlas, Better Auth, Tailwind CSS, DaisyUI</div>
+  <ul>
+    <li>Built a Bangla-first site tracking daily grocery prices across 6 divisions, with a live ticker of top risers and fallers.</li>
+    <li>Added email, Google and GitHub login with account linking, protected pages and editable user profiles.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<div class="row"><div><span class="b">B.Sc. in Computer Science &amp; Engineering</span> — Daffodil Institute of IT (National University), Dhaka</div><div class="r b">2023 – 2026</div></div>
+
+<h2>Languages</h2>
+<div><span class="b">Bangla:</span> Native<span class="muted"> &nbsp;|&nbsp; </span><span class="b">English:</span> Professional Working Proficiency</div>
+
 </body>
 </html>

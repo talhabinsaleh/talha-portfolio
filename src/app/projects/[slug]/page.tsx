@@ -63,6 +63,16 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               >
                 <FiGithub /> GitHub repository (client)
               </a>
+              {p.server && (
+                <a
+                  href={p.server}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-medium transition hover:border-muted"
+                >
+                  <FiGithub /> GitHub repository (server)
+                </a>
+              )}
             </div>
           </header>
 
@@ -133,6 +143,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 <a href={p.code} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-2 hover:text-accent">
                   <span className="truncate">{p.code.replace(/^https:\/\//, "")}</span> <FiGithub className="shrink-0" />
                 </a>
+                {p.server && (
+                  <a href={p.server} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-2 hover:text-accent">
+                    <span className="truncate">{p.server.replace(/^https:\/\//, "")}</span> <FiGithub className="shrink-0" />
+                  </a>
+                )}
               </div>
             </aside>
           </div>

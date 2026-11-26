@@ -5,6 +5,7 @@ import {
   SiC,
   SiCss,
   SiDaisyui,
+  SiExpress,
   SiFigma,
   SiGit,
   SiGithub,
@@ -12,11 +13,15 @@ import {
   SiHtml5,
   SiJavascript,
   SiJson,
+  SiJsonwebtokens,
   SiMongodb,
+  SiMongoose,
   SiNextdotjs,
+  SiNodedotjs,
   SiPenpot,
   SiPython,
   SiReact,
+  SiStripe,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
@@ -83,10 +88,16 @@ export const skills: SkillGroup[] = [
   {
     title: "Backend & Auth",
     items: [
+      { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
+      { name: "Express", icon: SiExpress, color: "#FFFFFF" },
+      { name: "REST APIs", icon: FiCode, color: "#7CF2C4" },
       { name: "Next.js server", icon: SiNextdotjs, color: "#FFFFFF" },
       { name: "BetterAuth", icon: SiBetterauth, color: "#FFFFFF" },
+      { name: "JWT", icon: SiJsonwebtokens, color: "#FB015B" },
       { name: "OAuth", icon: FiLock, color: "#7CF2C4" },
       { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+      { name: "Mongoose", icon: SiMongoose, color: "#B9483F" },
+      { name: "Stripe", icon: SiStripe, color: "#635BFF" },
       { name: "Protected routes", icon: FiShield, color: "#7CF2C4" },
       { name: "JSON", icon: SiJson, color: "#FFFFFF" },
     ],
@@ -115,7 +126,7 @@ export const skills: SkillGroup[] = [
   },
 ];
 
-export const learning = ["Node.js", "Express", "REST APIs", "MongoDB queries", "JWT"];
+export const learning = ["Testing with Jest", "Docker", "System design", "Redis"];
 
 export type Project = {
   slug: string;
@@ -130,10 +141,47 @@ export type Project = {
   image: string;
   live: string;
   code: string;
+  server?: string;
   date: string;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "velora",
+    title: "Velora",
+    tagline: "Salon appointment booking platform",
+    summary:
+      "A full-stack salon booking platform: customers book services by date and time slot and pay with Stripe once the salon confirms.",
+    description:
+      "Velora is a salon and spa appointment booking platform with a separate Next.js client and Express API. Customers explore salon services, request an appointment for a date and live time slot, follow its status and pay for confirmed appointments with Stripe Checkout. The salon admin manages services, confirms or cancels requests, manages customers and tracks revenue from one dashboard.",
+    features: [
+      "Browse, search, filter and sort services, with the filters synced to the URL",
+      "14-day date strip with live time-slot availability; double bookings are blocked on the server",
+      "Stripe Checkout payments confirmed by a signature-verified webhook, with payment history and printable receipts",
+      "Better Auth (email + Google) with a signed JWT in an HTTP-only cookie that Express verifies on every protected API",
+      "Role-based customer and admin dashboards; admins can block users, who are signed out immediately",
+      "Admin analytics for revenue and bookings over 7, 30, 90 and 365 days, plus service CRUD with image upload",
+      "Reviews after a paid visit and customer cancellation requests the admin can approve or decline",
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Express.js", "MongoDB", "Mongoose", "Better Auth", "JWT", "Stripe", "Tailwind CSS 4"],
+    challenges: [
+      "Making payments trustworthy: the success page waits for Stripe's verified webhook instead of trusting the redirect, so an appointment is only marked paid when Stripe says so.",
+      "Sharing one login between a Next.js client and a separate Express API. Better Auth runs in Next.js, which mints a signed JWT cookie that the Express middleware verifies together with the user's role.",
+      "Keeping cookies first-party in production: every /api request goes through the Next.js site and is forwarded to Express, which removed all CORS problems.",
+      "Stopping two customers from booking the same slot at the same time, which needed a server-side check rather than relying on the UI.",
+    ],
+    future: [
+      "Choose a specific stylist when booking",
+      "Email and SMS reminders before an appointment",
+      "Gift cards and discount codes at checkout",
+      "A calendar view for the salon's daily schedule",
+    ],
+    image: "/projects/velora-talha.png",
+    live: "https://velora-talha.vercel.app",
+    code: "https://github.com/talhabinsaleh/velora-client",
+    server: "https://github.com/talhabinsaleh/velora-server",
+    date: "Nov 2026",
+  },
   {
     slug: "bazar-dor",
     title: "Bazar Dor",
