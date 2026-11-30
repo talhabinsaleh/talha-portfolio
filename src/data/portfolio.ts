@@ -413,16 +413,16 @@ export type TimelineItem = { period: string; title: string; place: string; text:
 
 export const experience: TimelineItem[] = [
   {
-    period: "2023 — Present",
-    title: "SEO Specialist & Web Developer",
+    period: "2023 — Oct 2026",
+    title: "Web Developer & SEO Specialist",
     place: "Yaaply Limited",
-    text: "Build WordPress and WooCommerce sites and grow them with technical SEO, performance audits and link building. Also upgrade and maintain an internal AI blog-publishing tool (Python, Flask, WordPress REST API) — added batch publishing of up to 8 articles, featured-image and infographic uploads, automatic internal linking and quality checks, and team access over the office network.",
+    text: "Built WordPress and WooCommerce sites and grew them with technical SEO, performance audits and link building. Built a blog automation that runs in the background at PC startup, writing, adding images to and publishing SEO articles with no manual work. Also upgraded the internal AI blog-publishing tool (Python, Flask, WordPress REST API) — added batch publishing of up to 8 articles, featured-image and infographic uploads, automatic internal linking and quality checks, and team access over the office network.",
   },
 ];
 
 export const education: TimelineItem[] = [
   {
-    period: "2023 — 2026",
+    period: "2023 — 2027",
     title: "B.Sc. in Computer Science & Engineering",
     place: "Daffodil Institute of IT, Dhaka",
     text: "Data structures, algorithms, computer networks, databases and programming in C and Python.",
