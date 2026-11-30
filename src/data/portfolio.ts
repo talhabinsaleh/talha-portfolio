@@ -47,7 +47,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "7+", label: "Live web apps" },
+  { value: "8+", label: "Live web apps" },
   { value: "3+", label: "Years building for the web" },
   { value: "10+", label: "WordPress sites shipped" },
 ];
@@ -180,6 +180,42 @@ export const projects: Project[] = [
     live: "https://velora-talha.vercel.app",
     code: "https://github.com/talhabinsaleh/velora-client",
     server: "https://github.com/talhabinsaleh/velora-server",
+    date: "Nov 2026",
+  },
+  {
+    slug: "sliceroute",
+    title: "SliceRoute",
+    tagline: "Multi-vendor pizza ordering & delivery platform",
+    summary:
+      "A multi-vendor pizza marketplace: local pizzerias publish menus, customers schedule deliveries and track orders, and vendors upgrade to Premium with Stripe.",
+    description:
+      "SliceRoute brings a city's independent pizzerias into one place, with a separate Next.js client and Express API. Customers search and filter real menus, schedule a delivery day, pay cash on delivery and follow every order on a status timeline. Restaurants run their own menus and accept or reject orders, and can subscribe to Premium through Stripe for unlimited items and featured placement. Admins approve menu items, manage users and see platform earnings.",
+    features: [
+      "Advanced menu search: keyword, category, area, price range and rating filters, five sort orders and pagination, all kept in the URL",
+      "Three roles (customer, vendor, admin) with dashboards, charts and server-side role checks on every page and API",
+      "Better Auth (email + Google) with short-lived HS256 JWTs that the Express API verifies before loading the role from MongoDB",
+      "Free and Premium vendor plans: Stripe Checkout subscriptions activated only by the signed webhook, with cancel and resume",
+      "Admin moderation: approve, reject with reason or pause menu items, block users and view read-only transactions",
+      "Verified reviews after an accepted order, favourites, order status timeline and email notifications",
+      "Custom neo-brutalist design with light and dark mode",
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Express.js", "MongoDB", "Mongoose", "Better Auth", "JWT", "Stripe", "Tailwind CSS 4"],
+    challenges: [
+      "Building one MongoDB aggregation for the menu search that filters, joins the vendor (hiding blocked vendors), sorts and returns the page and the total count in a single round trip.",
+      "Making Premium trustworthy: only the signature-verified Stripe webhook turns a plan on, and renewals, failed payments and expiry are handled so extra items pause when Premium ends.",
+      "Enforcing order rules on the server: no past dates, no ordering your own dish, no duplicate active orders, and a vendor can accept or reject an order only once (atomic update).",
+      "Keeping every role in its own space: changing the URL can never open another role's dashboard, because the role is always read from the database, not from the token.",
+    ],
+    future: [
+      "Live rider tracking on a map",
+      "Online card payment for orders, not only cash on delivery",
+      "Coupons and loyalty points",
+      "Push notifications when an order changes",
+    ],
+    image: "/projects/sliceroute-talha.png",
+    live: "https://sliceroute-talha.vercel.app",
+    code: "https://github.com/talhabinsaleh/sliceroute-client",
+    server: "https://github.com/talhabinsaleh/sliceroute-server",
     date: "Nov 2026",
   },
   {
