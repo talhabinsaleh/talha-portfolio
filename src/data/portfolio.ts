@@ -47,7 +47,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "8+", label: "Live web apps" },
+  { value: "9+", label: "Live web apps" },
   { value: "3+", label: "Years building for the web" },
   { value: "10+", label: "WordPress sites shipped" },
 ];
@@ -146,6 +146,41 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "fanout-radar",
+    title: "Fanout Radar",
+    tagline: "Chrome extension that reveals what ChatGPT & Gemini really search",
+    summary:
+      "A Chrome extension that captures the real search queries (fan-outs), sources and citations behind ChatGPT and Gemini answers, with batch runs from Google Sheets and one-click Excel reports.",
+    description:
+      "When ChatGPT answers a question, it quietly runs its own Google-style searches, the fan-out queries, and then reads and cites some of the pages it finds. Our SEO team needed those real queries to build topical maps for clients, but AI-generated guesses weren't good enough, and the tools I found only covered ChatGPT, one prompt at a time, with no export. Fanout Radar reads the AI's own response stream while the answer is written and records the exact queries, the sources read and the sources cited. It can run whole keyword lists from a Google Sheet, research any country through free real-location proxies, and turn everything into an Excel report. It works for any niche, not only SEO.",
+    features: [
+      "Live capture of ChatGPT's real fan-out queries (web and maps), sources read and sources cited, never guessed",
+      "Gemini support for sources, citations, model and search location, decoded from Google's WebChannel protobuf frames",
+      "Batch runs from any Google Sheet link: category, topic and keyword columns, prompt templates, 1–10 runs per prompt",
+      "Free real-country location: tested free proxies route only ChatGPT and Gemini, with country checks and auto-swap",
+      "Insights: how often each query appears, the domains the AI trusts most, and an 'is my site cited?' check",
+      "One-click Excel report (built in the browser) plus optional Google Sheets sync through a Vercel API",
+      "Privacy first: recording is off by default and captures stay in the browser",
+    ],
+    stack: ["JavaScript", "Chrome Extension (MV3)", "Node.js", "Vercel Serverless", "Google Sheets API", "JWT", "HTML", "CSS"],
+    challenges: [
+      "ChatGPT removes the queries when it saves a chat, so they had to be read from the live, delta-encoded event stream, by hooking fetch in the page's own world before ChatGPT's code loads.",
+      "Gemini streams base64 protobuf frames over Google's WebChannel with no end marker; I decoded the frames and treat a few quiet seconds as the end of an answer.",
+      "Free proxies die often and Chrome reuses connections per host, so proxies are tested against ChatGPT on the server, every country switch uses a fresh host alias, and the country is checked before every run.",
+      "Keeping data comparable: batches force Temporary Chat with personalization off and record only their own prompts.",
+    ],
+    future: [
+      "Publish on the Chrome Web Store",
+      "Perplexity, Copilot and Google AI Mode support",
+      "Scheduled batches to track how fan-outs change over time",
+      "Charts in Insights and a shared team dashboard",
+    ],
+    image: "/projects/fanout-radar.png",
+    live: "https://fanout-radar-talha.vercel.app",
+    code: "https://github.com/talhabinsaleh/fanout-radar",
+    date: "Dec 2026",
+  },
   {
     slug: "velora",
     title: "Velora",
