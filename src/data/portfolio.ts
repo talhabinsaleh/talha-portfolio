@@ -28,6 +28,8 @@ import {
   SiVite,
   SiWoocommerce,
   SiWordpress,
+  SiCloudflare,
+  SiVitest,
 } from "react-icons/si";
 
 export const profile = {
@@ -47,7 +49,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "9+", label: "Live web apps" },
+  { value: "15+", label: "Live web apps" },
   { value: "3+", label: "Years building for the web" },
   { value: "10+", label: "WordPress sites shipped" },
 ];
@@ -108,6 +110,8 @@ export const skills: SkillGroup[] = [
       { name: "Git", icon: SiGit, color: "#F05032" },
       { name: "GitHub", icon: SiGithub, color: "#FFFFFF" },
       { name: "Vercel", icon: SiVercel, color: "#FFFFFF" },
+      { name: "Cloudflare (Pages, D1, Workers)", icon: SiCloudflare, color: "#F38020" },
+      { name: "Vitest", icon: SiVitest, color: "#6E9F18" },
       { name: "Vite", icon: SiVite, color: "#9467FF" },
       { name: "VS Code", icon: FiCode, color: "#3B9EF0" },
       { name: "Figma", icon: SiFigma, color: "#F24E1E" },
@@ -146,6 +150,167 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "paytrail",
+    title: "PayTrail",
+    tagline: "Revenue-first analytics: which channel brings paying customers",
+    summary:
+      "A SaaS that matches every Stripe or Shopify payment to the channel that first brought the buyer (Google, ChatGPT, Reddit, X, WhatsApp), with a cookie-free tracking script and webhooks instead of API keys.",
+    description:
+      "Founders post on X, Reddit and LinkedIn, write blog posts and get mentioned by ChatGPT, but normal analytics only counts visitors, not money. PayTrail adds one cookie-free script to a site and receives payments by Stripe and Shopify webhooks. Each payment is matched to the buyer's first visit, so the dashboard shows revenue, conversion and money per visitor for every channel, landing page and campaign. It is part of Talha Labs, my own small-tools studio.",
+    features: [
+      "One-line, cookie-free script: random visitor id in local storage, SPA navigation, sendBeacon",
+      "Stripe webhooks (Payment Links, Checkout, subscription renewals) and Shopify order webhooks, signatures verified",
+      "Matching by visitor id, earlier customer, email, or Shopify's own landing data; webhook retries never double count",
+      "Names AI-answer traffic: ChatGPT, Perplexity, Gemini, Claude, Copilot",
+      "Revenue by channel, landing page and campaign, plus a tagged-link maker for Instagram and WhatsApp",
+      "Free plan up to 5,000 page views a month, Google sign-in, admin plan control",
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Cloudflare Pages Functions", "Cloudflare D1", "Google OAuth", "Stripe webhooks", "Shopify webhooks", "Vitest"],
+    challenges: [
+      "Verifying Stripe and Shopify webhook signatures with Web Crypto on Cloudflare, including Stripe's timestamp tolerance and constant-time comparison.",
+      "Crediting the right channel when a payment carries no visitor id: earlier payments by the same customer, then email, then Shopify's landing and referrer fields.",
+      "Carrying the visitor id into payments without API keys: the script tags Stripe Payment Links and writes a Shopify cart attribute.",
+    ],
+    future: ["Currency conversion for multi-currency stores", "Paddle and Lemon Squeezy webhooks", "Weekly email report"],
+    image: "/projects/paytrail.png",
+    live: "https://paytrail-3xi.pages.dev",
+    code: "https://github.com/talhabinsaleh/paytrail",
+    date: "Dec 2026",
+  },
+  {
+    slug: "pageforge",
+    title: "PageForge",
+    tagline: "Hundreds of SEO pages from one template and a data table",
+    summary:
+      "A programmatic SEO tool: pick a template (alternatives, service in city, A vs B, blog posts), paste a table, build a page per row from your own facts or with Gemini, approve, and publish to WordPress.",
+    description:
+      "People search “X alternative”, “plumber in Leeds” or “Notion vs Obsidian” thousands of times, but writing a page for each one by hand is impossible for a small team. PageForge turns one template and a data table into a page for every row. Template mode fills the owner's own HTML with no AI at all; AI mode lets Google Gemini write each page using only that row's facts, with the customer's own key. Pages are reviewed and approved, then published to WordPress with links between related pages, and Search Console shows how each live page performs.",
+    features: [
+      "Ready templates with sample data: competitor alternatives, service in city, A vs B, blog posts",
+      "CSV and Google Sheets paste parser (quotes, newlines, tabs), with live preview and missing-column checks",
+      "Template mode (no AI, values HTML-escaped) or AI mode with the customer's own Gemini key, kept in their browser",
+      "Prompts that forbid invented prices, numbers and quotes; thin data gives a shorter page, not filler",
+      "Approve, then publish to WordPress pages or posts with a related-pages block, with per-page progress and errors",
+      "Clicks and position per live page from Search Console, CSV export for any CMS",
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Cloudflare Pages Functions", "Cloudflare D1", "Google OAuth", "Search Console API", "Gemini API", "WordPress REST API"],
+    challenges: [
+      "Keeping AI pages honest: every prompt carries only the row's facts and forbids inventing specifics, and model output is sanitized before it is stored.",
+      "Publishing hundreds of pages without timeouts: the browser publishes page by page so each failure is marked and can be retried.",
+      "Running at zero hosting cost: AI runs in the customer's browser with their own free key, and everything else runs on Cloudflare's free tier.",
+    ],
+    future: ["Webflow and Framer publishing", "Images per page", "Scheduled publishing"],
+    image: "/projects/pageforge.png",
+    live: "https://pageforge-atx.pages.dev",
+    code: "https://github.com/talhabinsaleh/pageforge",
+    date: "Dec 2026",
+  },
+  {
+    slug: "autorank",
+    title: "AutoRank",
+    tagline: "An SEO content calendar built from your real Search Console data",
+    summary:
+      "Finds the searches a site already ranks 4–30 for, groups them into topics, plans a calendar, writes drafts with the customer's own Gemini key and publishes to WordPress after approval, then re-checks positions after four weeks.",
+    description:
+      "Small companies know they need SEO but don't know what to write. AutoRank reads Search Console and finds the near wins: keywords where Google already shows the site on page one or two. It groups similar searches, estimates the clicks each one could win, and decides whether to write a new article or improve the page that already ranks. Drafts are written with Google Gemini using the customer's own key, linked to the site's own pages, approved by a human and published to WordPress. Four weeks later, articles that didn't move are flagged.",
+    features: [
+      "Near-win finder: positions 4–30, brand and top-3 queries skipped, similar queries grouped, sorted by possible clicks",
+      "New article vs improve-this-page decision, plus question detection",
+      "Content calendar spread over chosen weekdays",
+      "Answer-first prompts with internal links to related pages and no invented facts; HTML sanitized",
+      "Approve, then publish to WordPress as a draft or live (application password stored encrypted)",
+      "4-week re-check of each live article's position, 7-day free trial",
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Cloudflare Pages Functions", "Cloudflare D1", "Google OAuth", "Search Console API", "Gemini API", "WordPress REST API", "Vitest"],
+    challenges: [
+      "Turning thousands of query and page rows into a short, useful plan: grouping, CTR-curve click estimates and new-vs-refresh rules, all unit-tested.",
+      "Choosing a bring-your-own-key design so the tool has no AI cost for me, while keeping the key out of my server entirely.",
+      "Picking the newest stable Gemini model automatically so the tool keeps working as Google releases versions.",
+    ],
+    future: ["Webflow publishing", "Automatic rewrites of stuck articles", "Team approvals"],
+    image: "/projects/autorank.png",
+    live: "https://autorank-537.pages.dev",
+    code: "https://github.com/talhabinsaleh/autorank",
+    date: "Dec 2026",
+  },
+  {
+    slug: "cartping",
+    title: "CartPing",
+    tagline: "Win back abandoned carts on WhatsApp, in the shopper's language",
+    summary:
+      "Captures abandoned checkouts from Shopify webhooks or a one-line WooCommerce script and sends a short WhatsApp reminder in 10 languages, by one tap or automatically through the WhatsApp Cloud API, then counts recovered revenue.",
+    description:
+      "In many countries shoppers ignore reminder emails but read every WhatsApp message. CartPing keeps a cart once the shopper has typed a phone number at checkout and left. After a delay the shop owner can send a friendly message with the cart link in one tap from their own WhatsApp, or let CartPing send it automatically through their WhatsApp Business API number every five minutes. Orders that follow a reminder are marked recovered, with the amount.",
+    features: [
+      "Shopify checkout and order webhooks (HMAC verified) or one script for WooCommerce and any shop",
+      "Phone normalization with country codes, and messages in 10 languages picked per shopper",
+      "One-tap wa.me sending, or automatic WhatsApp Cloud API template sends from a Cloudflare cron worker",
+      "Optional second nudge with a discount code, 7-day limit, opt-out",
+      "Recovered revenue dashboard; free for 25 reminders a month",
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Cloudflare Pages Functions", "Cloudflare D1", "Cloudflare Workers Cron", "WhatsApp Cloud API", "Shopify webhooks", "Google OAuth", "Vitest"],
+    challenges: [
+      "Matching an order to the cart it recovers when the order has a different id, by normalized phone number and email.",
+      "Running scheduled sends at zero cost with a tiny cron worker that calls a protected endpoint with a per-store budget.",
+      "Keeping store secrets safe: WhatsApp tokens and Shopify keys are encrypted with AES-GCM and never sent back to the browser.",
+    ],
+    future: ["SMS fallback", "Per-product messages", "A/B testing of message text"],
+    image: "/projects/cartping.png",
+    live: "https://cartping.pages.dev",
+    code: "https://github.com/talhabinsaleh/cartping",
+    date: "Dec 2026",
+  },
+  {
+    slug: "droplens",
+    title: "DropLens",
+    tagline: "Find the keywords Google's AI Overviews took",
+    summary:
+      "Compares two periods in Search Console and flags every query where clicks collapsed while rank and impressions held, the pattern AI Overviews leave, then turns it into a branded client report.",
+    description:
+      "SEO agencies keep hearing “our traffic dropped but you say rankings are fine”. DropLens signs in with Google (read-only Search Console), compares two periods and sorts every query into likely AI Overview drop, ranking drop or less demand, with the clicks lost. Agencies add their name and logo and print a one-page report for the client.",
+    features: [
+      "Google sign-in with read-only Search Console access, refresh token stored encrypted",
+      "Period comparison over up to 100,000 rows with a clear, explainable AI Overview rule",
+      "Branded, printable client report and CSV export",
+      "7-day free trial with admin plan control",
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Cloudflare Pages Functions", "Cloudflare D1", "Google OAuth", "Search Console API", "Vitest"],
+    challenges: [
+      "Search Console doesn't say which searches show an AI Overview, so I designed a conservative signal (impressions held, position held, clicks down 30%+) and labelled it as likely, never certain.",
+      "Keeping Search Console data out of my database: the browser gets a short-lived token and calls Google directly.",
+    ],
+    future: ["Scheduled monthly reports", "Multiple client logos per agency"],
+    image: "/projects/droplens.png",
+    live: "https://droplens-7n1.pages.dev",
+    code: "https://github.com/talhabinsaleh/droplens",
+    date: "Dec 2026",
+  },
+  {
+    slug: "talha-labs",
+    title: "Talha Labs",
+    tagline: "My own studio of small, low-cost SaaS tools",
+    summary:
+      "The home of my SaaS tools: a multi-page site with a tools menu, pricing, 36-second explainer videos with original music, an access-request form and a “build your idea with me” page.",
+    description:
+      "Talha Labs is where I build and sell small tools that each do one job for about $5 a month: DropLens, CartPing, AutoRank, PageForge, PayTrail and Fanout Radar. The site is designed by hand to feel human, with every tool's page explaining the problem, the steps and the price, and an honest sample to click. Visitors can request access, or send me an idea to build together as partners, a custom build or white-label. All tools run on free tiers, so they have no fixed running cost.",
+    features: [
+      "Multi-page site: tools dropdown, tools, pricing, about, build-with-me and contact pages",
+      "Explainer videos rendered with Remotion, with original music generated in code",
+      "Access and idea forms saved to Cloudflare D1 and emailed to me",
+      "Six tools, each with its own app, database, Google sign-in and public repo",
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Cloudflare Pages", "Cloudflare D1", "Remotion", "Python (audio)"],
+    challenges: [
+      "Keeping every claim on the site true: copy and videos were checked against what each tool actually does.",
+      "Running six products at zero fixed cost using Cloudflare's free tier and bring-your-own-key AI.",
+    ],
+    future: ["Customer stories", "A shared account across tools"],
+    image: "/projects/talha-labs.png",
+    live: "https://talha-labs.pages.dev",
+    code: "https://github.com/talhabinsaleh/talha-labs",
+    date: "Dec 2026",
+  },
   {
     slug: "fanout-radar",
     title: "Fanout Radar",
